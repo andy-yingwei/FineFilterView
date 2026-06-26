@@ -1,0 +1,33 @@
+<!-- 自定义View的根布局（就是页面上显示的「精细筛选」按钮） -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- 触发按钮（点击弹出筛选框） -->
+    <TextView
+        android:id="@+id/tv_trigger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="精细筛选"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_filter_reset"
+        android:textColor="@color/filter_text_primary"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- 已选数量Badge（默认隐藏，有筛选时显示） -->
+    <TextView
+        android:id="@+id/tv_badge"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_filter_badge"
+        android:gravity="center"
+        android:text="000000"
+        android:textColor="@color/filter_text_white"
+        android:textSize="10sp"
+        android:visibility="gone"/>
+</FrameLayout>

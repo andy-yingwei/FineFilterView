@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/filter_btn_confirm_bg"/> <!-- 红色 -->
+    <corners android:radius="18dp"/> <!-- 和按钮高度匹配的半圆角 -->
+</shape>

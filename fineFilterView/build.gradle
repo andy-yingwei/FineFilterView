@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'com.example.finefilterview'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 24
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    // 1. Material组件（BottomSheetDialog、按钮、主题支持，核心依赖）
+    implementation "com.google.android.material:material:1.11.0"
+    // 2. Flexbox布局（筛选选项自动换行，必选）
+    implementation "com.google.android.flexbox:flexbox:3.0.0"
+    // 3. 弹性动画（选项点击的弹动效果，提升体验）
+    implementation "androidx.dynamicanimation:dynamicanimation:1.0.0"
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+
+                groupId = 'com.github.andy-yingwei'
+                artifactId = 'FineFilterView'
+                version = 'v1.0.0'
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 筛选控件专用颜色（只改这里，全局生效） -->
+    <!-- 背景色 -->
+    <color name="filter_sheet_bg">#FFFFFF</color> <!-- 弹窗整体背景：白色 -->
+    <color name="filter_option_bg_normal">#F5F5F5</color> <!-- 选项未选中背景：浅灰 -->
+    <color name="filter_option_bg_selected">#FF5252</color> <!-- 选项选中背景：红色 -->
+    <color name="filter_btn_confirm_bg">#FF5252</color> <!-- 确定按钮背景：红色 -->
+    <color name="filter_btn_reset_bg">#F5F5F5</color> <!-- 重置按钮背景：浅灰 -->
+    <color name="filter_trigger_bg">#F5F5F5</color> <!-- 触发按钮背景：浅灰 -->
+    <color name="filter_badge_bg">#FF5252</color> <!-- 角标背景：红色 -->
+
+    <!-- 文字颜色 -->
+    <color name="filter_text_primary">#333333</color> <!-- 主文字：深灰（标题、未选中选项、重置按钮） -->
+    <color name="filter_text_secondary">#666666</color> <!-- 次级文字：中灰 -->
+    <color name="filter_text_white">#FFFFFF</color> <!-- 白色文字：选中选项、确定按钮、角标 -->
+    <color name="filter_close_icon">#070000</color> <!-- 关闭按钮图标：深灰 -->
+</resources>
