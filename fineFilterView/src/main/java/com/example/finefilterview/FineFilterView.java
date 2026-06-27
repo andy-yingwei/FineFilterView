@@ -30,6 +30,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -58,6 +59,8 @@ public class FineFilterView extends FrameLayout {
      *
      * 【数据设置】
      * - setFilterGroups(List<FilterGroup> groups): 设置筛选分组数据（必须先调用）
+     * - addFilterGroupFromMap(String groupKey, String title, Map<String, String> optionsMap): 通过Map添加单个筛选分组
+     * - addFilterGroupsFromMaps(List<String> groupKeys, List<String> titles, List<Map<String, String>> optionsMaps): 通过多个Map批量添加筛选分组
      *
      * 【回调监听】
      * - setOnFilterConfirmListener(OnFilterConfirmListener listener): 设置确定按钮回调
@@ -386,9 +389,8 @@ public class FineFilterView extends FrameLayout {
      * 配置BottomSheetBehavior
      */
     private void configureBottomSheetBehavior() {
-        FrameLayout bottomSheetContainer = sheetDialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
-        if (bottomSheetContainer != null) {
-            bottomSheetBehavior = BottomSheetBehavior.from(bottomSheetContainer);
+        if (sheetDialog != null) {
+            bottomSheetBehavior = sheetDialog.getBehavior();
 
             int peekHeight = (int) (getResources().getDisplayMetrics().heightPixels * (peekHeightPercent / 100f));
             bottomSheetBehavior.setPeekHeight(peekHeight);
@@ -399,7 +401,7 @@ public class FineFilterView extends FrameLayout {
         }
     }
 
-    // ======================== 外观配置方法（新手只用这几个） ========================
+    // ======================== 外观配置方法（不用改） ========================
     /**
      * 设置确定按钮背景色（传colors.xml里的资源ID）
      * 例：setConfirmButtonBgColor(R.color.my_red)
@@ -740,7 +742,42 @@ public class FineFilterView extends FrameLayout {
         return drawable;
     }
 
-    // ======================== 数据设置方法（不用改） ========================
+    // ======================== 数据设置方法（新增Map支持） ========================
+    /**
+     * 通过 Map 添加单个筛选分组
+     * @param groupKey 分组唯一标识
+     * @param title 分组标题
+     * @param optionsMap 选项 Map，key 为显示文本，value 为实际值
+     */
+    public void addFilterGroupFromMap(String groupKey, String title, Map<String, String> optionsMap) {
+        List<FilterOption> options = new ArrayList<>();
+        for (Map.Entry<String, String> entry : optionsMap.entrySet()) {
+            options.add(new FilterOption(entry.getKey(), entry.getValue()));
+        }
+        FilterGroup group = new FilterGroup(groupKey, title, options);
+        filterGroups.add(group);
+
+        // 初始化选中状态：默认选中第一个选项
+        officialSelectedIndices.put(groupKey, 0);
+        updateBadge();
+    }
+
+    /**
+     * 通过多个 Map 批量添加筛选分组
+     * @param groupKeys 分组唯一标识列表
+     * @param titles 分组标题列表
+     * @param optionsMaps 选项 Map 列表
+     */
+    public void addFilterGroupsFromMaps(List<String> groupKeys, List<String> titles, List<Map<String, String>> optionsMaps) {
+        if (groupKeys.size() != titles.size() || groupKeys.size() != optionsMaps.size()) {
+            throw new IllegalArgumentException("groupKeys, titles, and optionsMaps must have the same size");
+        }
+
+        for (int i = 0; i < groupKeys.size(); i++) {
+            addFilterGroupFromMap(groupKeys.get(i), titles.get(i), optionsMaps.get(i));
+        }
+    }
+
     /**
      * 设置筛选分组数据（必须先调用）
      * @param groups 筛选分组列表，顺序就是显示顺序
